@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angka Kematian Ibu (AKI) - Edukasi Interaktif</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: #f8f9fa; /* Putih lembut */
+            color: #333; 
+            line-height: 1.6; 
+        }
+        header { 
+            background: linear-gradient(135deg, #ffb3ba 0%, #bae1ff 100%); /* Pastel pink ke biru muda */
+            color: white; 
+            text-align: center; 
+            padding: 50px 20px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+        }
+        h1 { margin: 0; font-size: 2.5em; }
+        h2 { color: #d63384; /* Pink gelap */ margin-top: 30px; }
+        section { 
+            margin: 20px auto; 
+            max-width: 1200px; 
+            padding: 20px; 
+            background-color: white; 
+            border-radius: 15px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+            margin-bottom: 30px; 
+        }
+        .kampanye { 
+            background-color: #ffe4e6; 
+            padding: 20px; 
+            text-align: center; 
+            font-size: 1.2em; 
+            font-weight: bold; 
+            border-radius: 10px; 
+            margin: 20px 0; 
+        }
+        .visual { text-align: center; margin: 20px 0; }
+        .visual img { max-width: 100%; height: auto; border-radius: 10px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        table th, table td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        table th { background-color: #ffb3ba; color: white; }
+        .infografik { display: flex; justify-content: space-around; flex-wrap: wrap; }
+        .infografik-item { 
+            background-color: #fff; 
+            border: 2px solid #bae1ff; 
+            border-radius: 10px; 
+            padding: 15px; 
+            margin: 10px; 
+            width: 200px; 
+            text-align: center; 
+            transition: transform 0.3s, box-shadow 0.3s; 
+            cursor: pointer; 
+        }
+        .infografik-item:hover { 
+            transform: scale(1.05); 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2); 
+            background-color: #e6f7ff; 
+        }
+        .infografik-item h3 { margin: 0; color: #4a90e2; }
+        .infografik-item p { display: none; }
+        .infografik-item:hover p { display: block; }
+        .fitur { margin: 20px 0; padding: 15px; background-color: #f0f8ff; border-radius: 10px; }
+        .fitur h3 { color: #d63384; }
+        form { margin: 20px 0; }
+        input, button { padding: 10px; margin: 5px; border-radius: 5px; border: 1px solid #ccc; }
+        button { background-color: #ffb3ba; color: white; cursor: pointer; }
+        button:hover { background-color: #d63384; }
+        footer { 
+            text-align: center; 
+            padding: 20px; 
+            background-color: #bae1ff; 
+            color: white; 
+            margin-top: 40px; 
+        }
+        @media (max-width: 768px) { 
+            .infografik { flex-direction: column; align-items: center; } 
+            h1 { font-size: 2em; } 
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Angka Kematian Ibu (AKI)</h1>
+        <p>Edukasi Interaktif untuk Mencegah Kematian Ibu: Bersama Selamatkan Ibu</p>
+        <div class="visual">
+            <img src="https://via.placeholder.com/100x100/ffb3ba/ffffff?text=👩‍🍼" alt="Ikon Ibu Hamil" style="width: 100px; height: 100px;">
+        </div>
+    </header>
+
+    <section id="definisi">
+        <h2>Definisi AKI</h2>
+        <p>Angka Kematian Ibu (AKI) adalah jumlah kematian wanita selama kehamilan, persalinan, atau dalam 42 hari setelah melahirkan per 100.000 kelahiran hidup. AKI mencerminkan kesehatan ibu dan akses layanan kesehatan. Di Indonesia, AKI masih tinggi, menunjukkan perlunya edukasi dan tindakan pencegahan.</p>
+    </section>
+
+    <section id="data-statistik">
+        <h2>Data Statistik AKI</h2>
+        <p>Data global (WHO 2023): AKI dunia ~211 per 100.000 kelahiran. Di Indonesia: ~189 per 100.000 (BPS 2022). Tren menurun, tetapi masih perlu perbaikan.</p>
+        <div class="visual">
+            <canvas id="akiChart" width="400" height="200"></canvas>
+            <p><em>Grafik AKI Indonesia (data dummy untuk edukasi).</em></p>
+        </div>
+    </section>
+
+    <section id="penyebab">
+        <h2>Penyebab Utama AKI</h2>
+        <p>Penyebab utama meliputi perdarahan, infeksi, hipertensi, dan komplikasi kehamilan. Faktor seperti akses kesehatan terbatas memperburuk risiko.</p>
+        <div class="kampanye">
+            <strong>Kampanye “Selamatkan Ibu”:</strong> Mari bersama tingkatkan kesadaran dan dukung ibu hamil!
+        </div>
+    </section>
+
+    <section id="faktor-risiko">
+        <h2>Faktor Risiko AKI</h2>
+        <ul>
+            <li>Usia ibu terlalu muda atau tua</li>
+            <li>Jarak kehamilan terlalu dekat</li>
+            <li>Jumlah anak terlalu banyak</li>
+            <li>Kurang gizi dan akses kesehatan</li>
+            <li>Riwayat penyakit seperti diabetes</li>
+        </ul>
+    </section>
+
+    <section id="pencegahan">
+        <h2>Upaya Pencegahan AKI</h2>
+        <p>Pencegahan fokus pada gizi ibu, pemeriksaan rutin, dan dukungan keluarga:</p>
+        <ul>
+            <li><strong>Gizi Ibu:</strong> Konsumsi makanan seimbang (lihat tabel di bawah).</li>
+            <li><strong>Pemeriksaan Kehamilan Rutin (ANC):</strong> Minimal 4 kali selama kehamilan.</li>
+            <li><strong>Peran Keluarga:</strong> Dukung ibu dengan transportasi ke fasilitas kesehatan dan pendampingan.</li>
+        </ul>
+        <h3>Tabel Gizi untuk Ibu Hamil</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nutrisi</th>
+                    <th>Kebutuhan Harian</th>
+                    <th>Sumber Makanan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Zat Besi</td>
+                    <td>27 mg</td>
+                    <td>Daging merah, bayam, kacang</td>
+                </tr>
+                <tr>
+                    <td>Kalsium</td>
+                    <td>1000 mg</td>
+                    <td>Susu, yogurt, sayuran hijau</td>
+                </tr>
+                <tr>
+                    <td>Asam Folat</td>
+                    <td>600 mcg</td>
+                    <td>Buah-buahan, sayuran hijau</td>
+                </tr>
+                <tr>
+                    <td>Protein</td>
+                    <td>71 g</td>
+                    <td>Ikan, telur, kacang-kacangan</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>Infografik Interaktif: Simulasi “Rantai 3T” Penyebab AKI</h3>
+        <div class="infografik">
+            <div class="infografik-item">
+                <h3>🩸 Too Young</h3>
+                <p>Kehamilan di bawah 18 tahun meningkatkan risiko komplikasi.</p>
+            </div>
+            <div class="infografik-item">
+                <h3>🩸 Too Soon</h3>
+                <p>Jarak kehamilan kurang dari 2 tahun tanpa pemulihan.</p>
+            </div>
+            <div class="infografik-item">
+                <h3>🩸 Too Many</h3>
+                <p>Lebih dari 4 anak tanpa dukungan kesehatan.</p>
+            </div>
+            <div class="infografik-item">
+                <h3>🩸 Too Close</h3>
+                <p>Persalinan berulang tanpa istirahat cukup.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="fitur-edukatif">
+        <h2>Fitur Edukatif Interaktif</h2>
+        <div class="fitur">
+            <h3>🧮 Kalkulator Risiko Kehamilan</h3>
+            <form id="riskCalc">
+                <label>Usia Ibu: <input type="number" id="age" min="15" max="50"></label><br>
+                <label>Riwayat Penyakit (ya/tidak): <input type="text" id="history"></label><br>
+                <button type="button" onclick="calculateRisk()">Hitung Risiko</button>
+                <p id="result"></p>
+            </form>
+        </div>
+        <div class="fitur">
+            <h3>📅 Pengingat Pemeriksaan ANC Online</h3>
+            <form id="reminder">
+                <label>Tanggal Pemeriksaan Selanjutnya: <input type="date" id="nextCheck"></label><br>
+                <button type="button" onclick="setReminder()">Set Pengingat</button>
+                <p id="reminderMsg"></p>
+            </form>
+        </div>
+        <div class="fitur">
+            <h3>📘 Modul Edukasi untuk Remaja Putri</h3>
+            <p>Pertanyaan: Apa yang harus dilakukan jika hamil muda? (Jawab: Konsultasi dokter segera)</p>
+            <button onclick="alert('Jawaban benar! Edukasi penting untuk kesehatan.')">Jawab</button>
+        </div>
+        <div class="fitur">
+            <h3>📊 Statistik AKI Real-Time per Provinsi</h3>
+            <canvas id="provinceChart" width="400" height="200"></canvas>
+            <p><em>Data dummy per provinsi (simulasi real-time).</em></p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Sumber: WHO, BPS Indonesia. Untuk informasi lebih lanjut, hubungi Kemenkes RI.</p>
+        <p>&copy; 2023 Website AKI Edukatif. Dibuat dengan AI. #SelamatkanIbu</p>
+    </footer>
+
+    <script>
+        // Grafik AKI Indonesia
+        const ctx = document.getElementById('akiChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['2018', '2019', '2020', '2021', '2022'],
+                datasets: [{
+                    label: 'AKI per 100.000 Kelahiran',
+                    data: [305, 281, 254, 227, 189],
+                    borderColor: '#ffb3ba',
+                    backgroundColor: 'rgba(255, 179, 186, 0.2)',
+                }]
+            }
+        });
+
+        // Grafik Statistik per Provinsi
+        const ctx2 = document.getElementById('provinceChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: ['DKI Jakarta', 'Jawa Barat', 'Jawa Timur', 'Sumatera Utara', 'Sulawesi Selatan'],
+                datasets: [{
+                    label: 'AKI per 100.000',
+                    data: [150, 200, 180, 220, 190],
+                    backgroundColor: '#bae1ff',
+                }]
+            }
+        });
+
+        // Kalkulator Risiko
+        function calculateRisk() {
+            const age = document.getElementById('age').value;
+            const history = document.getElementById('history').value.toLowerCase();
+            let risk = 'Rendah';
+            if (age < 18 || age > 35 || history === 'ya') risk = 'Tinggi';
+            document.getElementById('result').innerText = `Risiko: ${risk}. Konsultasikan dokter!`;
+        }
+
+        // Pengingat ANC
+        function setReminder() {
+            const date = document.getElementById('nextCheck').value;
+            document.getElementById('reminderMsg').innerText = `Pengingat diset untuk ${date}. Jangan lupa ANC!`;
+        }
+    </script>
+</body>
+</html>
